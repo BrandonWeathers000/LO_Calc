@@ -18,14 +18,20 @@ There is little to no LLM-generated code.
 
 ## Current Features
 1. Basic functions
+2. Exponentiation
 ## Development Roadmap
 1. Additional functions
-    1. Exponentiation
-    2. Statistics
+    1. Logarithms
+        1. Base 10
+        2. Base 2
+        3. Base e
+        4. Custom base
+    2. Square roots
+    1. Statistics
         1. Factorials
         2. Combination
         3. permutations
-    3. Trig functions
+    2. Trig functions
         1. Sine
         2. Cosine
         3. Tangent
@@ -35,7 +41,7 @@ There is little to no LLM-generated code.
         7. Hyperbolic sine
         8. Hyperbolic cosine
         9. Hyperbolic tangent
-    4. Special exponentiation (e^x, 10^x, etc)
+    3. [ ] Special exponentiation (e^x, 10^x, etc)
 2. Constants (pi, e, and phi)
 3. Clipboard interaction
     1. Pasting lists into lists
