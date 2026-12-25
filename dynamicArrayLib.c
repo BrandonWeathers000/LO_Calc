@@ -104,3 +104,45 @@ void tradExpo(LoList *myLoList) {
     checkWholeNum(myLoList, pow(myLoList->ptr[myLoList->size - 2], myLoList->ptr[myLoList->size - 1]));
     pop(myLoList);
 }
+
+void tradSqrt(LoList *myLoList) {
+    double result = sqrt(myLoList->ptr[myLoList->size - 1]);
+    myLoList->ptr[myLoList->size - 1] = result;
+
+    checkWholeNum(myLoList, result);
+}
+
+void tradSqrtXY(LoList *myLoList) {
+    double alpha = myLoList->ptr[myLoList->size - 2];
+    double n = myLoList->ptr[myLoList->size - 1];
+    double x = sqrt(alpha); // Guess
+    double result;
+
+    // By default, I will use 5 rounds
+    for(int k = 0; k < 1000; k++) {
+        x = (1.0/n) * ((n-1) * x + (alpha/(pow(x, n - 1.0))));
+    }
+
+    result = x;
+
+    checkWholeNum(myLoList, result);
+    myLoList->ptr[myLoList->size - 2] = result;
+    pop(myLoList);
+}
+
+void tradCubrt(LoList *myLoList){
+    double alpha = myLoList->ptr[myLoList->size - 1];
+    double n = 3.0;
+    double x = sqrt(alpha); // Guess
+    double result;
+
+    // By default, I will use 5 rounds
+    for(int k = 0; k < 5; k++) {
+        x = (1.0/n) * ((n-1) * x + (alpha/(pow(x, n - 1.0))));
+    }
+
+    result = x;
+
+    checkWholeNum(myLoList, result);
+    myLoList->ptr[myLoList->size - 1] = result;
+}

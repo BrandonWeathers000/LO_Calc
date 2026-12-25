@@ -16,10 +16,9 @@ int main() {
     printf("Old list:\n");
     push(&myLoList, 1.0);
     push(&myLoList, 2.0);
-    push(&myLoList, 3.0);
     printLoList(myLoList);
 
-    tradExpo(&myLoList);
+    tradCubrt(&myLoList);
     printf("\nNew list:\n");
     printLoList(myLoList);
 }
