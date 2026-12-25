@@ -22,3 +22,16 @@ void tradMult(LoList *myLoList);
 void tradDiv(LoList *myLoList);
 
 void tradExpo(LoList *myLoList);
+
+void tradSqrt(LoList *myLoList);
+void tradSqrtXY(LoList *myLoList);
+void tradCubrt(LoList *myLoList);
+
+// List based operations
+void listAdd(LoList *myLoList);
+void listSub(LoList *myLoList);
+void listMult(LoList *myLoList);
+void listDiv(LoList *myLoList);
+
+void listExpo(LoList *myLoList);
+void listSqrt(LoList *myLoList);
