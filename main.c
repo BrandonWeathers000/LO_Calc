@@ -15,10 +15,13 @@ int main() {
 
     printf("Old list:\n");
     push(&myLoList, 1.0);
+    push(&myLoList, 5.0);
     push(&myLoList, 2.0);
     printLoList(myLoList);
 
-    tradCubrt(&myLoList);
+    tradLogXY(&myLoList);
     printf("\nNew list:\n");
     printLoList(myLoList);
+
+    return 1;
 }
