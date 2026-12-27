@@ -46,3 +46,10 @@ void listDiv(LoList *myLoList);
 void listExpo(LoList *myLoList);
 
 void listSqrt(LoList *myLoList);
+
+void mean(LoList *myLoList);
+void median(LoList *myLoList);
+void mode(LoList *myLoList);
+void max(LoList *myLoList);
+void min(LoList *myLoList);
+void stdDistro(LoList *myLoList);

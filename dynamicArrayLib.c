@@ -11,7 +11,7 @@ typedef struct {
 }LoList;
 
 void checkWholeNum(LoList *myLoList, double input) {
-    if((double) (int) input != input) {
+    if((double) ((int) input) != input) {
         myLoList->allWholeNumbers = false;
     }
 }
@@ -70,6 +70,48 @@ void printLoList(LoList myLoList){
         for(int i = 0; i < (int) myLoList.size; i++){
             printf("%lf\n", myLoList.ptr[i]);
         }
+    }
+}
+
+// Other list operations
+
+// TODO optomize merge sort to my liking
+void merge(LoList *myLoList, int left, int mid, int right) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+
+    double L[n1], R[n2];
+
+    for (int i = 0; i < n1; i++)
+        L[i] = myLoList->ptr[left + i];
+
+    for (int j = 0; j < n2; j++)
+        R[j] = myLoList->ptr[mid + 1 + j];
+
+    int i = 0, j = 0, k = left;
+
+    while (i < n1 && j < n2) {
+        if (L[i] <= R[j])
+            myLoList->ptr[k++] = L[i++];
+        else
+            myLoList->ptr[k++] = R[j++];
+    }
+
+    while (i < n1)
+        myLoList->ptr[k++] = L[i++];
+
+    while (j < n2)
+        myLoList->ptr[k++] = R[j++];
+}
+
+void mergeSort(LoList *myLoList, int left, int right) {
+    if (left < right) {
+        int mid = left + (right - left) / 2;
+
+        mergeSort(myLoList, left, mid);
+        mergeSort(myLoList, mid + 1, right);
+
+        merge(myLoList, left, mid, right);
     }
 }
 
@@ -189,3 +231,38 @@ void tradLogXY(LoList *myLoList){
 
     checkWholeNum(myLoList, result);
 }
+
+// Stats
+void mean(LoList *myLoList){
+    double result = myLoList->ptr[0];
+
+    for(int i = 1; i < (int) myLoList->size; i++){
+        result += myLoList->ptr[i];
+    }
+
+    result /= myLoList->size;
+
+    checkWholeNum(myLoList, result);
+
+    clearLoList(myLoList);
+    push(myLoList, result);
+}
+
+void median(LoList *myLoList){
+    double result;
+    mergeSort(myLoList, 0, myLoList->size - 1);
+
+    if(myLoList->size % 2 == 0){
+        result = (myLoList->ptr[(myLoList->size - 1) / 2] + myLoList->ptr[myLoList->size / 2]) / 2.0;
+    }else{
+        result = myLoList->ptr[myLoList->size / 2];
+    }
+
+    clearLoList(myLoList);
+    push(myLoList, result);
+}
+
+void mode(LoList *myLoList);
+void max(LoList *myLoList);
+void min(LoList *myLoList);
+void stdDistro(LoList *myLoList);
