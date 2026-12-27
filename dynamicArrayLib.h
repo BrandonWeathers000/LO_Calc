@@ -21,17 +21,28 @@ void tradSub(LoList *myLoList);
 void tradMult(LoList *myLoList);
 void tradDiv(LoList *myLoList);
 
+// Exponentiation
 void tradExpo(LoList *myLoList);
+void tradSqr(LoList *myLoList);
+void tradCube(LoList *myLoList);
 
+// Roots
 void tradSqrt(LoList *myLoList);
-void tradSqrtXY(LoList *myLoList);
+void tradRtXY(LoList *myLoList);
 void tradCubrt(LoList *myLoList);
 
-// List based operations
+// Logarithms
+void tradLogTen(LoList *myLoList);
+void tradLogTwo(LoList *myLoList);
+void tradLogE(LoList *myLoList);
+void tradLogXY(LoList *myLoList);
+
+// Experimental list based operations
 void listAdd(LoList *myLoList);
 void listSub(LoList *myLoList);
 void listMult(LoList *myLoList);
 void listDiv(LoList *myLoList);
 
 void listExpo(LoList *myLoList);
+
 void listSqrt(LoList *myLoList);

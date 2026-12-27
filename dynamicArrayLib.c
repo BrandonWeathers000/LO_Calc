@@ -73,7 +73,7 @@ void printLoList(LoList myLoList){
     }
 }
 
-// Traditional arthmetic operations
+// Arthmetic operations
 // TODO Find a way to refactor these as to not repeat code
 void tradAdd(LoList *myLoList){
     myLoList->ptr[myLoList->size - 2] = myLoList->ptr[myLoList->size - 2] + myLoList->ptr[myLoList->size - 1];
@@ -99,12 +99,22 @@ void tradDiv(LoList *myLoList){
     pop(myLoList);
 }
 
+// Exponentiation
 void tradExpo(LoList *myLoList) {
     myLoList->ptr[myLoList->size - 2] = pow(myLoList->ptr[myLoList->size - 2], myLoList->ptr[myLoList->size - 1]);
     checkWholeNum(myLoList, pow(myLoList->ptr[myLoList->size - 2], myLoList->ptr[myLoList->size - 1]));
     pop(myLoList);
 }
 
+void tradSqr(LoList *myLoList){
+    myLoList->ptr[myLoList->size - 1] *= myLoList->ptr[myLoList->size - 1];
+}
+
+void tradCube(LoList *myLoList){
+    myLoList->ptr[myLoList->size - 1] *= myLoList->ptr[myLoList->size - 1] * myLoList->ptr[myLoList->size - 1];
+}
+
+// Roots
 void tradSqrt(LoList *myLoList) {
     double result = sqrt(myLoList->ptr[myLoList->size - 1]);
     myLoList->ptr[myLoList->size - 1] = result;
@@ -112,7 +122,7 @@ void tradSqrt(LoList *myLoList) {
     checkWholeNum(myLoList, result);
 }
 
-void tradSqrtXY(LoList *myLoList) {
+void tradRtXY(LoList *myLoList) {
     double alpha = myLoList->ptr[myLoList->size - 2];
     double n = myLoList->ptr[myLoList->size - 1];
     double x = sqrt(alpha); // Guess
@@ -145,4 +155,37 @@ void tradCubrt(LoList *myLoList){
 
     checkWholeNum(myLoList, result);
     myLoList->ptr[myLoList->size - 1] = result;
+}
+
+// Logarithms
+void tradLogTen(LoList *myLoList){
+    double result = log10(myLoList->ptr[myLoList->size-1]);
+
+    myLoList->ptr[myLoList->size-1] = result;
+
+    checkWholeNum(myLoList, result);
+}
+
+void tradLogTwo(LoList *myLoList){
+    double result = log10(myLoList->ptr[myLoList->size-1]) / log10(2);
+
+    myLoList->ptr[myLoList->size-1] = result;
+
+    checkWholeNum(myLoList, result);
+}
+
+void tradLogE(LoList *myLoList){
+    double result = log(myLoList->ptr[myLoList->size-1]);
+
+    myLoList->ptr[myLoList->size-1] = result;
+
+    checkWholeNum(myLoList, result);
+}
+
+void tradLogXY(LoList *myLoList){
+    double result = log10(myLoList->ptr[myLoList->size-2]) / log10(myLoList->ptr[myLoList->size-1]);
+
+    myLoList->ptr[myLoList->size-1] = result;
+
+    checkWholeNum(myLoList, result);
 }
