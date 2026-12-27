@@ -20,22 +20,18 @@ There is little to no LLM-generated code.
 1. Basic functions
 2. Exponentiation
 3. Roots
+4. Logarithms
 
 ## Development Roadmap
 1. Additional functions
-    1. Logarithms
-        1. Base 10
-        2. Base 2
-        3. Base e
-        4. Custom base
-    2. Statistics
+    1. Statistics
         1. Mean
         2. Median
         3. Mode
         4. Combination
         5. Permutations
         6. Factorials
-    3. Trig functions
+    2. Trig functions
         1. Sine
         2. Cosine
         3. Tangent
@@ -45,7 +41,7 @@ There is little to no LLM-generated code.
         7. Hyperbolic sine
         8. Hyperbolic cosine
         9. Hyperbolic tangent
-    4. Special exponentiation (e^x, 10^x, etc)
+    3. Special exponentiation (e^x, 10^x, etc)
 2. Constants (pi, e, and phi)
 3. Clipboard interaction
     1. Copy & pasting

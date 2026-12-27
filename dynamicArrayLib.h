@@ -44,4 +44,5 @@ void listMult(LoList *myLoList);
 void listDiv(LoList *myLoList);
 
 void listExpo(LoList *myLoList);
+
 void listSqrt(LoList *myLoList);
