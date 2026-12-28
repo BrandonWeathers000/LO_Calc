@@ -21,9 +21,10 @@ int main() {
     printf("Old list:\n");
     printLoList(myLoList);
 
-    median(&myLoList);
+    min(&myLoList);
     printf("\nNew list:\n");
     printLoList(myLoList);
 
+    free(myLoList.ptr);
     return 1;
 }

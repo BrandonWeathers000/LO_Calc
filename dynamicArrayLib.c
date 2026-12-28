@@ -13,6 +13,8 @@ typedef struct {
 void checkWholeNum(LoList *myLoList, double input) {
     if((double) ((int) input) != input) {
         myLoList->allWholeNumbers = false;
+    }else{
+        myLoList->allWholeNumbers = true;
     }
 }
 
@@ -262,7 +264,61 @@ void median(LoList *myLoList){
     push(myLoList, result);
 }
 
-void mode(LoList *myLoList);
-void max(LoList *myLoList);
-void min(LoList *myLoList);
+// TODO need to optimize, currently O(n log(n))
+void mode(LoList *myLoList){
+    mergeSort(myLoList, 0, myLoList->size - 1);
+
+    double mode = myLoList->ptr[0];
+    int currCount = 1;
+    int maxCount = 1;
+
+    for(int i = 1; i < (int) myLoList->size; ++i){
+        if(myLoList->ptr[i] == myLoList->ptr[i - 1]){
+            ++currCount;
+        }else{
+            if(currCount > maxCount){
+                maxCount = currCount;
+                mode = myLoList->ptr[i - 1];
+            }
+            currCount = 1;
+        }
+    }
+
+    if(currCount > maxCount){
+        mode = myLoList->ptr[myLoList->size - 1];
+    }
+
+    clearLoList(myLoList);
+    checkWholeNum(myLoList, mode);
+    push(myLoList, mode);
+}
+
+void max(LoList *myLoList){
+    double max = myLoList->ptr[0];
+
+    for(int i = 0; i < (int) myLoList->size; i++){
+        if(myLoList->ptr[i] > max){
+            max = myLoList->ptr[i];
+        }
+    }
+
+    clearLoList(myLoList);
+    checkWholeNum(myLoList, max);
+    push(myLoList, max);
+}
+
+void min(LoList *myLoList){
+    double min = myLoList->ptr[0];
+
+    for(int i = 0; i < (int) myLoList->size; i++){
+        if(myLoList->ptr[i] < min){
+            min = myLoList->ptr[i];
+        }
+    }
+
+    clearLoList(myLoList);
+    checkWholeNum(myLoList, min);
+    push(myLoList, min);
+}
+
 void stdDistro(LoList *myLoList);
