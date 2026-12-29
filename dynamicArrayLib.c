@@ -337,4 +337,26 @@ void stdDev(LoList *myLoList){
     result /= myLoList->size;
 
     result = sqrt(result);
+
+    clearLoList(myLoList);
+    checkWholeNum(myLoList, result);
+    push(myLoList, result);
 }
+
+// TODO Need to refactor and optomize for large numbers
+void factorial(LoList *myLoList){
+    double result = 1.0;
+
+    if(myLoList->ptr[myLoList->size-1] != 0.0){
+        for(int i = 2; i < (int) myLoList->ptr[myLoList->size-1]+1; i++){
+            result *= i;
+        }
+    }
+
+    clearLoList(myLoList);
+    checkWholeNum(myLoList, result);
+    push(myLoList, result);
+}
+
+void combination(LoList *myLoList);
+void permutations(LoList *myLoList);

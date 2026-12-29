@@ -53,3 +53,6 @@ void mode(LoList *myLoList);
 void max(LoList *myLoList);
 void min(LoList *myLoList);
 void stdDev(LoList *myLoList);
+void factorial(LoList *myLoList);
+void combination(LoList *myLoList);
+void permutations(LoList *myLoList);
