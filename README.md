@@ -1,10 +1,8 @@
 # LOCalc
 This is a calculator based on the list data structure.
 
-This application is currently under heavy development. It it not currently fit for use.
+This application is currently under heavy development. It is not currently fit for use.
 Updates will be posted about when version 1.0 will be released. Thank you for your patience.
-
-**Please refer to the pdf documentation about use of the calculator.**
 
 ## Dependencies
 1. gcc
@@ -17,20 +15,13 @@ I plan to make building from source as easy as possible. To accomplish this, I w
 There is little to no LLM-generated code.
 
 ## Current Features
-1. Basic functions
+1. Basic asthmatic
 2. Exponentiation
 3. Roots
 4. Logarithms
-
+5. Statistics
 ## Development Roadmap
 1. Additional functions
-    1. Statistics
-        1. Mean
-        2. Median
-        3. Mode
-        4. Combination
-        5. Permutations
-        6. Factorials
     2. Trig functions
         1. Sine
         2. Cosine
@@ -41,7 +32,7 @@ There is little to no LLM-generated code.
         7. Hyperbolic sine
         8. Hyperbolic cosine
         9. Hyperbolic tangent
-    3. Special exponentiation (e^x, 10^x, etc)
+    4. Special exponentiation (e^x, 10^x, etc.)
 2. Constants (pi, e, and phi)
 3. Clipboard interaction
     1. Copy & pasting

@@ -13,13 +13,19 @@ int main() {
     myLoList.allWholeNumbers = true;
     if(myLoList.ptr == NULL) return 1;
 
+    push(&myLoList, 1.0);
+    push(&myLoList, 2.0);
+    push(&myLoList, 3.0);
+    push(&myLoList, 4.0);
+    push(&myLoList, 5.0);
     printf("Old list:\n");
-    push(&myLoList, 1'000.0);
     printLoList(myLoList);
 
-    tradLogTen(&myLoList);
+    combination(&myLoList);
     printf("\nNew list:\n");
     printLoList(myLoList);
 
-    return 1;
+    free(myLoList.ptr);
+
+    return 0;
 }
