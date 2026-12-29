@@ -52,4 +52,4 @@ void median(LoList *myLoList);
 void mode(LoList *myLoList);
 void max(LoList *myLoList);
 void min(LoList *myLoList);
-void stdDistro(LoList *myLoList);
+void stdDev(LoList *myLoList);

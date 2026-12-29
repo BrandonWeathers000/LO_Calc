@@ -13,11 +13,14 @@ int main() {
     myLoList.allWholeNumbers = true;
     if(myLoList.ptr == NULL) return 1;
 
-    push(&myLoList, 1.0);
     push(&myLoList, 2.0);
-    push(&myLoList, 3.0);
+    push(&myLoList, 4.0);
+    push(&myLoList, 4.0);
     push(&myLoList, 4.0);
     push(&myLoList, 5.0);
+    push(&myLoList, 5.0);
+    push(&myLoList, 7.0);
+    push(&myLoList, 9.0);
     printf("Old list:\n");
     printLoList(myLoList);
 

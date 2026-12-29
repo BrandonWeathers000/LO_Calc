@@ -321,4 +321,20 @@ void min(LoList *myLoList){
     push(myLoList, min);
 }
 
-void stdDistro(LoList *myLoList);
+void stdDev(LoList *myLoList){
+    double result = myLoList->ptr[0];
+
+    for(int i = 1; i < (int) myLoList->size; i++){
+        result += myLoList->ptr[i];
+    }
+
+    result /= myLoList->size;
+
+    for(int i = 1; i < (int) myLoList->size; i++){
+        result += (myLoList->ptr[i] - result) * (myLoList->ptr[i] - result);
+    }
+
+    result /= myLoList->size;
+
+    result = sqrt(result);
+}
