@@ -55,4 +55,4 @@ void min(LoList *myLoList);
 void stdDev(LoList *myLoList);
 void factorial(LoList *myLoList);
 void combination(LoList *myLoList);
-void permutations(LoList *myLoList);
+void permutation(LoList *myLoList);

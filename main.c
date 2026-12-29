@@ -21,7 +21,7 @@ int main() {
     printf("Old list:\n");
     printLoList(myLoList);
 
-    factorial(&myLoList);
+    combination(&myLoList);
     printf("\nNew list:\n");
     printLoList(myLoList);
 

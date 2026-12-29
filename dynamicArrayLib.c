@@ -358,5 +358,72 @@ void factorial(LoList *myLoList){
     push(myLoList, result);
 }
 
-void combination(LoList *myLoList);
-void permutations(LoList *myLoList);
+void combination(LoList *myLoList){
+    double n = myLoList->ptr[myLoList->size - 2];
+    double nFact = 1.0;
+    double k = myLoList->ptr[myLoList->size - 1];
+    double kFact = 1.0;
+    double diff = n - k;
+    double diffFact = 1.0;
+    double result;
+
+    if(!(n >= myLoList->ptr[myLoList->size - 1] && myLoList->ptr[myLoList->size - 1] >= 0)){
+        printf("Error\n");
+        return;
+    }
+
+    if(n != 0.0){
+        for(int i = 1; i < n + 1; i++){
+            nFact *= i;
+        }
+    }
+
+    if(k != 0.0){
+        for(int i = 1; i < k + 1; i++){
+            kFact *= i;
+        }
+    }
+
+    if(diff != 0.0){
+        for(int i = 1; i < diff + 1; i++){
+            diffFact *= i;
+        }
+    }
+
+    result = nFact / (kFact * diffFact);
+
+    pop(myLoList);
+    checkWholeNum(myLoList, result);
+    myLoList->ptr[myLoList->size - 1] = result;
+}
+
+void permutation(LoList *myLoList){
+    double n = myLoList->ptr[myLoList->size - 2];
+    double nFact = 1.0;
+    double diff = n - myLoList->ptr[myLoList->size - 1];
+    double diffFact = 1.0;
+    double result;
+
+    if(!(n >= myLoList->ptr[myLoList->size - 1] && myLoList->ptr[myLoList->size - 1] >= 0)){
+        printf("Error\n");
+        return;
+    }
+
+    if(n != 0.0){
+        for(int i = 1; i < n + 1; i++){
+            nFact *= i;
+        }
+    }
+
+    if(diff != 0.0){
+        for(int i = 1; i < diff + 1; i++){
+            diffFact *= i;
+        }
+    }
+
+    result = nFact / diffFact;
+
+    pop(myLoList);
+    checkWholeNum(myLoList, result);
+    myLoList->ptr[myLoList->size - 1] = result;
+}
