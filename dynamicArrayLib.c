@@ -344,7 +344,7 @@ void stdDev(LoList *myLoList){
 }
 
 // TODO Need to refactor and optomize for large numbers
-void factorial(LoList *myLoList){
+void fact(LoList *myLoList){
     double result = 1.0;
 
     if(myLoList->ptr[myLoList->size-1] != 0.0){
@@ -358,7 +358,7 @@ void factorial(LoList *myLoList){
     push(myLoList, result);
 }
 
-void combination(LoList *myLoList){
+void combi(LoList *myLoList){
     double n = myLoList->ptr[myLoList->size - 2];
     double nFact = 1.0;
     double k = myLoList->ptr[myLoList->size - 1];
@@ -397,7 +397,7 @@ void combination(LoList *myLoList){
     myLoList->ptr[myLoList->size - 1] = result;
 }
 
-void permutation(LoList *myLoList){
+void perm(LoList *myLoList){
     double n = myLoList->ptr[myLoList->size - 2];
     double nFact = 1.0;
     double diff = n - myLoList->ptr[myLoList->size - 1];
