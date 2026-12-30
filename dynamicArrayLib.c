@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <math.h>
+#include <ncurses.h>
 
 typedef struct {
     double* ptr;
@@ -66,11 +67,11 @@ void clearLoList(LoList *myLoList){
 void printLoList(LoList myLoList){
     if(myLoList.allWholeNumbers == true) {
         for(int i = 0; i < (int) myLoList.size; i++){
-            printf("%.0lf\n", myLoList.ptr[i]);
+            printw(" %.0lf\n", myLoList.ptr[i]);
         }
     }else{
         for(int i = 0; i < (int) myLoList.size; i++){
-            printf("%lf\n", myLoList.ptr[i]);
+            printw(" %lf\n", myLoList.ptr[i]);
         }
     }
 }
