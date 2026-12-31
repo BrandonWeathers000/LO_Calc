@@ -1,4 +1,4 @@
-# LOCalc
+# LoCalc
 This is a calculator based on the list data structure.
 
 This application is currently under heavy development. It is not currently fit for use.

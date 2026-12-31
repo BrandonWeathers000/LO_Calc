@@ -1,19 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <ncurses.h>
+#include <math.h>
 
 #include "dynamicArrayLib.h"
 
-void handle_a(){
-    printf("You pressed a.");
-}
+double extractUserInput(int userInput[], int userInputSize){
+    int result = 0.0;
 
-void handle_b(){
-    printf("You pressed b.");
-}
+    for(int i = 0; i < userInputSize; i++){
+        result += userInput[i] * pow(10, userInputSize - 1 - i);
+    }
 
-void handle_c(){
-    printf("You pressed c.");
+    return (double) result;
 }
 
 int main() {
@@ -27,25 +26,27 @@ int main() {
     myLoList.allWholeNumbers = true;
     if(myLoList.ptr == NULL) return 1;
 
-    push(&myLoList, 1.0);
-    push(&myLoList, 2.0);
-    push(&myLoList, 3.0);
-    push(&myLoList, 4.0);
-    push(&myLoList, 5.0);
+    int firstKeystroke = 0;
+    int userInput;
+    int userNum[100];
+    int userNumSize = 0;
 
-    int userInput = '?';
+    push(&myLoList, 1.00);
+    push(&myLoList, 2.00);
+    push(&myLoList, 3.00);
+    push(&myLoList, 4.00);
+    push(&myLoList, 5.00);
 
     while(userInput != 'q'){
-        printw("=====Hello world=====\n");
-        printw("Please select from the following:\n");
-        printw("- Add elements (+)\n");
-        printw("- Subtract elements (-)\n");
-        printw("- Multiply elements (*)\n");
-        printw("- Divide elements (/)\n");
-        printw("- Quit (q)\n");
-        printw("\n=====List=====\n");
 
+        printw("\n-----List-----\n");
         printLoList(myLoList);
+
+        if(!firstKeystroke){
+            printw("Input: ?\n");
+        }else{
+            printw("Input: %.0lf\n", extractUserInput(userNum, userNumSize));
+        }
 
         userInput = getch();
 
@@ -59,17 +60,29 @@ int main() {
         }else if(userInput == '/'){
             tradDiv(&myLoList);
         }else if(userInput >= '0' && userInput <= '9'){
-            double userNumber = (double) userInput - '0'; // Subtracting the char '0' actually converts the
-            printw("Input: %lf\n", userNumber);           // ASCII sequence to the proper numerical value
-            push(&myLoList, userNumber);
+            userNum[userNumSize] = userInput - '0'; // Adjusting for ASCII code and casting to int
+            userNumSize++;
+
+            firstKeystroke = 1;
+        }else if(userInput == '\n'){
+            push(&myLoList, extractUserInput(userNum, userNumSize));
+
+            // Clearning the array
+            for (int i = 0; i < 100; i++) {
+                userNum[i] = 0;
+            }
+
+            firstKeystroke = 0;
+        }else{
+            printw("ERROR!");
         }
 
         erase();
         refresh();
     }
+    
     free(myLoList.ptr);
     endwin();
 
     return 0;
 }
-
