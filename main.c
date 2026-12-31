@@ -1,31 +1,88 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <ncurses.h>
+#include <math.h>
 
 #include "dynamicArrayLib.h"
 
-int main() {
-    LoList myLoList;
+double extractUserInput(int userInput[], int userInputSize){
+    int result = 0.0;
 
-    // Give it default values
+    for(int i = 0; i < userInputSize; i++){
+        result += userInput[i] * pow(10, userInputSize - 1 - i);
+    }
+
+    return (double) result;
+}
+
+int main() {
+    initscr();
+
+    // Setting up LoList
+    LoList myLoList;
     myLoList.ptr = malloc(sizeof(double));
     myLoList.size = 0;
     myLoList.capacity = 1;
     myLoList.allWholeNumbers = true;
     if(myLoList.ptr == NULL) return 1;
 
-    push(&myLoList, 1.0);
-    push(&myLoList, 2.0);
-    push(&myLoList, 3.0);
-    push(&myLoList, 4.0);
-    push(&myLoList, 5.0);
-    printf("Old list:\n");
-    printLoList(myLoList);
+    int firstKeystroke = 0;
+    int userInput;
+    int userNum[100];
+    int userNumSize = 0;
 
-    combination(&myLoList);
-    printf("\nNew list:\n");
-    printLoList(myLoList);
+    push(&myLoList, 1.00);
+    push(&myLoList, 2.00);
+    push(&myLoList, 3.00);
+    push(&myLoList, 4.00);
+    push(&myLoList, 5.00);
 
+    while(userInput != 'q'){
+
+        printw("\n-----List-----\n");
+        printLoList(myLoList);
+
+        if(!firstKeystroke){
+            printw("Input: ?\n");
+        }else{
+            printw("Input: %.0lf\n", extractUserInput(userNum, userNumSize));
+        }
+
+        userInput = getch();
+
+        // Traditional operations
+        if(userInput == '+'){
+            tradAdd(&myLoList);
+        }else if(userInput == '-'){
+            tradSub(&myLoList);
+        }else if(userInput == '*'){
+            tradMult(&myLoList);
+        }else if(userInput == '/'){
+            tradDiv(&myLoList);
+        }else if(userInput >= '0' && userInput <= '9'){
+            userNum[userNumSize] = userInput - '0'; // Adjusting for ASCII code and casting to int
+            userNumSize++;
+
+            firstKeystroke = 1;
+        }else if(userInput == '\n'){
+            push(&myLoList, extractUserInput(userNum, userNumSize));
+
+            // Clearning the array
+            for (int i = 0; i < 100; i++) {
+                userNum[i] = 0;
+            }
+
+            firstKeystroke = 0;
+        }else{
+            printw("ERROR!");
+        }
+
+        erase();
+        refresh();
+    }
+    
     free(myLoList.ptr);
+    endwin();
 
     return 0;
 }
