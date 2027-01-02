@@ -120,123 +120,85 @@ void mergeSort(LoList *myLoList, int left, int right) {
 
 // Arthmetic operations
 // TODO Find a way to refactor these as to not repeat code
-void tradAdd(LoList *myLoList){
-    myLoList->ptr[myLoList->size - 2] = myLoList->ptr[myLoList->size - 2] + myLoList->ptr[myLoList->size - 1];
-    checkWholeNum(myLoList, myLoList->ptr[myLoList->size - 2]);
-    pop(myLoList);
+double add(double a, double b){
+    return (double) a + b;
 }
 
-void tradSub(LoList *myLoList){
-    myLoList->ptr[myLoList->size - 2] = myLoList->ptr[myLoList->size - 2] - myLoList->ptr[myLoList->size - 1];
-    checkWholeNum(myLoList, myLoList->ptr[myLoList->size - 2]);
-    pop(myLoList);
+double sub(double a, double b){
+    return (double) a - b;
 }
 
-void tradMult(LoList *myLoList){
-    myLoList->ptr[myLoList->size - 2] = myLoList->ptr[myLoList->size - 2] * myLoList->ptr[myLoList->size - 1];
-    checkWholeNum(myLoList, myLoList->ptr[myLoList->size - 2]);
-    pop(myLoList);
+double mult(double a, double b){
+    return (double) a * b;
 }
 
-void tradDiv(LoList *myLoList){
-    myLoList->ptr[myLoList->size - 2] = myLoList->ptr[myLoList->size - 2] / myLoList->ptr[myLoList->size - 1];
-    checkWholeNum(myLoList, myLoList->ptr[myLoList->size - 2]);
-    pop(myLoList);
+double divi(double a, double b){
+    return (double) a / b;
 }
 
 // Exponentiation
-void tradExpo(LoList *myLoList) {
-    myLoList->ptr[myLoList->size - 2] = pow(myLoList->ptr[myLoList->size - 2], myLoList->ptr[myLoList->size - 1]);
-    checkWholeNum(myLoList, pow(myLoList->ptr[myLoList->size - 2], myLoList->ptr[myLoList->size - 1]));
-    pop(myLoList);
+double expo(double a, double b) {
+    return pow(a, b);
 }
 
-void tradSqr(LoList *myLoList){
-    myLoList->ptr[myLoList->size - 1] *= myLoList->ptr[myLoList->size - 1];
+double square(double a){
+    return (double) a * a;
 }
 
-void tradCube(LoList *myLoList){
-    myLoList->ptr[myLoList->size - 1] *= myLoList->ptr[myLoList->size - 1] * myLoList->ptr[myLoList->size - 1];
+double cube(double a){
+    return (double) a * a * a;
 }
 
 // Roots
-void tradSqrt(LoList *myLoList) {
-    double result = sqrt(myLoList->ptr[myLoList->size - 1]);
-    myLoList->ptr[myLoList->size - 1] = result;
-
-    checkWholeNum(myLoList, result);
+double suqareRt(double a){
+    return sqrt(a);
 }
 
-void tradRtXY(LoList *myLoList) {
-    double alpha = myLoList->ptr[myLoList->size - 2];
-    double n = myLoList->ptr[myLoList->size - 1];
+double cubeRt(double a){
+    double alpha = a;
+    double n = 3.0;
     double x = sqrt(alpha); // Guess
-    double result;
 
     // By default, I will use 5 rounds
-    for(int k = 0; k < 1000; k++) {
+    for(int k = 0; k < 5; k++){
         x = (1.0/n) * ((n-1) * x + (alpha/(pow(x, n - 1.0))));
     }
 
-    result = x;
-
-    checkWholeNum(myLoList, result);
-    myLoList->ptr[myLoList->size - 2] = result;
-    pop(myLoList);
+    return (double) x;
 }
 
-void tradCubrt(LoList *myLoList){
-    double alpha = myLoList->ptr[myLoList->size - 1];
-    double n = 3.0;
+double rootXY(double a, double b) {
+    double alpha = a;
+    double n = b;
     double x = sqrt(alpha); // Guess
-    double result;
 
     // By default, I will use 5 rounds
     for(int k = 0; k < 5; k++) {
         x = (1.0/n) * ((n-1) * x + (alpha/(pow(x, n - 1.0))));
     }
 
-    result = x;
-
-    checkWholeNum(myLoList, result);
-    myLoList->ptr[myLoList->size - 1] = result;
+    return (double) x;
 }
 
 // Logarithms
-void tradLogTen(LoList *myLoList){
-    double result = log10(myLoList->ptr[myLoList->size-1]);
-
-    myLoList->ptr[myLoList->size-1] = result;
-
-    checkWholeNum(myLoList, result);
+double logTen(double a){
+    return  (double) log10(a);
 }
 
-void tradLogTwo(LoList *myLoList){
-    double result = log10(myLoList->ptr[myLoList->size-1]) / log10(2);
-
-    myLoList->ptr[myLoList->size-1] = result;
-
-    checkWholeNum(myLoList, result);
+double logTwo(double a){
+    return (double) (log10(a) / log10(2));
 }
 
-void tradLogE(LoList *myLoList){
-    double result = log(myLoList->ptr[myLoList->size-1]);
-
-    myLoList->ptr[myLoList->size-1] = result;
-
-    checkWholeNum(myLoList, result);
+double logE(double a){
+    return (double) log(a);
 }
 
-void tradLogXY(LoList *myLoList){
-    double result = log10(myLoList->ptr[myLoList->size-2]) / log10(myLoList->ptr[myLoList->size-1]);
-
-    myLoList->ptr[myLoList->size-1] = result;
-
-    checkWholeNum(myLoList, result);
+double logXY(double a, double b){
+    return (double) (log10(a) / log10(b));
 }
 
 // Stats
-void mean(LoList *myLoList){
+double mean(LoList *myLoList){
     double result = myLoList->ptr[0];
 
     for(int i = 1; i < (int) myLoList->size; i++){
@@ -245,13 +207,10 @@ void mean(LoList *myLoList){
 
     result /= myLoList->size;
 
-    checkWholeNum(myLoList, result);
-
-    clearLoList(myLoList);
-    push(myLoList, result);
+    return result;
 }
 
-void median(LoList *myLoList){
+double median(LoList *myLoList){
     double result;
     mergeSort(myLoList, 0, myLoList->size - 1);
 
@@ -261,12 +220,11 @@ void median(LoList *myLoList){
         result = myLoList->ptr[myLoList->size / 2];
     }
 
-    clearLoList(myLoList);
-    push(myLoList, result);
+    return result;
 }
 
 // TODO need to optimize, currently O(n log(n))
-void mode(LoList *myLoList){
+double mode(LoList *myLoList){
     mergeSort(myLoList, 0, myLoList->size - 1);
 
     double mode = myLoList->ptr[0];
@@ -289,12 +247,10 @@ void mode(LoList *myLoList){
         mode = myLoList->ptr[myLoList->size - 1];
     }
 
-    clearLoList(myLoList);
-    checkWholeNum(myLoList, mode);
-    push(myLoList, mode);
+    return mode;
 }
 
-void max(LoList *myLoList){
+double max(LoList *myLoList){
     double max = myLoList->ptr[0];
 
     for(int i = 0; i < (int) myLoList->size; i++){
@@ -303,12 +259,10 @@ void max(LoList *myLoList){
         }
     }
 
-    clearLoList(myLoList);
-    checkWholeNum(myLoList, max);
-    push(myLoList, max);
+    return max;
 }
 
-void min(LoList *myLoList){
+double min(LoList *myLoList){
     double min = myLoList->ptr[0];
 
     for(int i = 0; i < (int) myLoList->size; i++){
@@ -317,12 +271,10 @@ void min(LoList *myLoList){
         }
     }
 
-    clearLoList(myLoList);
-    checkWholeNum(myLoList, min);
-    push(myLoList, min);
+    return min;
 }
 
-void stdDev(LoList *myLoList){
+double stdDev(LoList *myLoList){
     double result = myLoList->ptr[0];
 
     for(int i = 1; i < (int) myLoList->size; i++){
@@ -339,38 +291,34 @@ void stdDev(LoList *myLoList){
 
     result = sqrt(result);
 
-    clearLoList(myLoList);
-    checkWholeNum(myLoList, result);
-    push(myLoList, result);
+    return result;
 }
 
 // TODO Need to refactor and optomize for large numbers
-void fact(LoList *myLoList){
+double fact(double a){
     double result = 1.0;
 
-    if(myLoList->ptr[myLoList->size-1] != 0.0){
-        for(int i = 2; i < (int) myLoList->ptr[myLoList->size-1]+1; i++){
+    if(a != 0.0){
+        for(int i = 2; i < (int) a; i++){
             result *= i;
         }
     }
 
-    clearLoList(myLoList);
-    checkWholeNum(myLoList, result);
-    push(myLoList, result);
+    return result;
 }
 
-void combi(LoList *myLoList){
-    double n = myLoList->ptr[myLoList->size - 2];
+double combi(double a, double b){
+    double n = a;
     double nFact = 1.0;
-    double k = myLoList->ptr[myLoList->size - 1];
+    double k = b;
     double kFact = 1.0;
     double diff = n - k;
     double diffFact = 1.0;
     double result;
 
-    if(!(n >= myLoList->ptr[myLoList->size - 1] && myLoList->ptr[myLoList->size - 1] >= 0)){
+    if(!(n >= k && k >= 0)){
         printf("Error\n");
-        return;
+        return NAN;
     }
 
     if(n != 0.0){
@@ -393,21 +341,19 @@ void combi(LoList *myLoList){
 
     result = nFact / (kFact * diffFact);
 
-    pop(myLoList);
-    checkWholeNum(myLoList, result);
-    myLoList->ptr[myLoList->size - 1] = result;
+    return (double) result;
 }
 
-void perm(LoList *myLoList){
-    double n = myLoList->ptr[myLoList->size - 2];
+double perm(double a, double b){
+    double n = a;
     double nFact = 1.0;
-    double diff = n - myLoList->ptr[myLoList->size - 1];
+    double diff = b;
     double diffFact = 1.0;
     double result;
 
-    if(!(n >= myLoList->ptr[myLoList->size - 1] && myLoList->ptr[myLoList->size - 1] >= 0)){
+    if(!(n >= b && b >= 0)){
         printf("Error\n");
-        return;
+        return NAN;
     }
 
     if(n != 0.0){
@@ -424,7 +370,30 @@ void perm(LoList *myLoList){
 
     result = nFact / diffFact;
 
-    pop(myLoList);
-    checkWholeNum(myLoList, result);
-    myLoList->ptr[myLoList->size - 1] = result;
+    return (double) result;
+}
+
+void integrateResult(LoList *myLoList, double integrand, int popCount){
+    // Three cases
+    // 0. Pop 0 (square cube suqareRt cubeRt tradLogTen...)
+    // 1. Pop 1 (add sub mult divi expo tradRtXY tradLogTwo tradLogE...))
+    // 2. Clear array (mean, median, mode)
+
+    switch(popCount){
+        case 0:
+            break;
+        case 1:
+            pop(myLoList);
+            break;
+        case 2:
+            clearLoList(myLoList);
+            myLoList->size++;
+            break;
+        default:
+            printw("Error 2. Unknown operation");
+            break;
+    }
+
+    myLoList->ptr[myLoList->size - 1] = integrand;
+    checkWholeNum(myLoList, myLoList->ptr[myLoList->size - 1]);
 }

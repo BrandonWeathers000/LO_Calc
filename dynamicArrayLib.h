@@ -9,50 +9,43 @@ typedef struct {
     bool allWholeNumbers;
 }LoList;
 
+// Traditional operations
 void growArray(LoList *myLoList);
 void push(LoList *myLoList, double value);
 void pop(LoList *myLoList);
 void clearLoList(LoList *myLoList);
 void printLoList(LoList myLoList);
+void integrateResult(LoList *myLoList, double integrand, int popCount);
 
 // Traditional arthmetic operations
-void tradAdd(LoList *myLoList);
-void tradSub(LoList *myLoList);
-void tradMult(LoList *myLoList);
-void tradDiv(LoList *myLoList);
+double add(double a, double b);
+double sub(double a, double b);
+double mult(double a, double b);
+double divi(double a, double b);
 
 // Exponentiation
-void tradExpo(LoList *myLoList);
-void tradSqr(LoList *myLoList);
-void tradCube(LoList *myLoList);
+double expo(double a, double b);
+double square(double a);
+double cube(double a);
 
 // Roots
-void tradSqrt(LoList *myLoList);
-void tradRtXY(LoList *myLoList);
-void tradCubrt(LoList *myLoList);
+double suqareRt(double a);
+double cubeRt(double a);
+double rootXY(double a, double b);
 
 // Logarithms
-void tradLogTen(LoList *myLoList);
-void tradLogTwo(LoList *myLoList);
-void tradLogE(LoList *myLoList);
-void tradLogXY(LoList *myLoList);
+double logTen(double a);
+double logTwo(double a);
+double logE(double a);
+double logXY(double a, double b);
 
-// Experimental list based operations
-void listAdd(LoList *myLoList);
-void listSub(LoList *myLoList);
-void listMult(LoList *myLoList);
-void listDiv(LoList *myLoList);
-
-void listExpo(LoList *myLoList);
-
-void listSqrt(LoList *myLoList);
-
-void mean(LoList *myLoList);
-void median(LoList *myLoList);
-void mode(LoList *myLoList);
-void max(LoList *myLoList);
-void min(LoList *myLoList);
-void stdDev(LoList *myLoList);
-void fact(LoList *myLoList);
-void combi(LoList *myLoList);
-void perm(LoList *myLoList);
+// List based operations
+double mean(LoList *myLoList);
+double median(LoList *myLoList);
+double mode(LoList *myLoList);
+double max(LoList *myLoList);
+double min(LoList *myLoList);
+double stdDev(LoList *myLoList);
+double fact(double a);
+double combi(double a, double b);
+double perm(double a, double b);

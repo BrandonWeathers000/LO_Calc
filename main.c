@@ -52,13 +52,17 @@ int main() {
 
         // Traditional operations
         if(userInput == '+'){
-            tradAdd(&myLoList);
+            double result = add(myLoList.ptr[myLoList.size - 2], myLoList.ptr[myLoList.size - 1]);
+            integrateResult(&myLoList, result, 1);
         }else if(userInput == '-'){
-            tradSub(&myLoList);
+            double result = sub(myLoList.ptr[myLoList.size - 2], myLoList.ptr[myLoList.size - 1]);
+            integrateResult(&myLoList, result, 1);
         }else if(userInput == '*'){
-            tradMult(&myLoList);
+            double result = mult(myLoList.ptr[myLoList.size - 2], myLoList.ptr[myLoList.size - 1]);
+            integrateResult(&myLoList, result, 1);
         }else if(userInput == '/'){
-            tradDiv(&myLoList);
+            double result = divi(myLoList.ptr[myLoList.size - 2], myLoList.ptr[myLoList.size - 1]);
+            integrateResult(&myLoList, result, 1);
         }else if(userInput >= '0' && userInput <= '9'){
             userNum[userNumSize] = userInput - '0'; // Adjusting for ASCII code and casting to int
             userNumSize++;
